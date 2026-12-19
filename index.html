@@ -1,174 +1,352 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Indra Choudhary - Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
-<style>
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-font-family: 'Montserrat', sans-serif;
-}
-body {
-background: #f8f5ff;
-color: #333;
-line-height: 1.6;
-}
-header {
-background: #d3bdf0;
-padding: 2rem;
-text-align: center;
-}
-header h1 {
-font-size: 2.5rem;
-color: #4b0082;
-}
-header p {
-font-size: 1.2rem;
-color: #5f4b8b;
-}
-section {
-padding: 2rem 5%;
-}
-h2 {
-color: #4b0082;
-margin-bottom: 1rem;
-}
-.skills span {
-background: #e6d6ff;
-color: #4b0082;
-padding: 0.4rem 0.8rem;
-border-radius: 20px;
-margin: 0.3rem;
-display: inline-block;
-font-size: 0.9rem;
-}
-.project {
-background: #f0eaff;
-padding: 1rem;
-margin-bottom: 1.5rem;
-border-radius: 12px;
-}
-.project h3 {
-color: #5f4b8b;
-}
-.project-link {
-display: inline-block;
-margin-top: 0.6rem;
-color: #6c63ff;
-font-weight: bold;
-text-decoration: none;
-font-size: 0.9rem;
-}
-.project-link:hover {
-text-decoration: underline;
-}
-.contact {
-background: #d3bdf0;
-text-align: center;
-padding: 2rem;
-}
-.contact a {
-color: #4b0082;
-text-decoration: none;
-margin: 0 1rem;
-}
-.resume-btn {
-display: inline-block;
-background:#6c63ff;
-color: white;
-text-decoration:none;
-border-radius:8px;
-font-weight:bold;
-box-shadow:0 4px 10px rgba(0,0,0,0.2);
-transition:background-color 0.3s ease;
-padding: 0.7rem 1.5rem;
-margin-top:20px;
-}
-.resume-btn:hover{
-background-color:#574fd6
-}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indra Choudhary — Python, AI/ML &amp; Backend Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Indra Choudhary — MCA Candidate specializing in Python, FastAPI, Generative AI, RAG pipelines, Playwright test automation, and SQL."
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-<header>
-<h1>Indra Choudhary</h1>
-<p>Python Developer | AI & RAG Systems | Cloud & Automation Learner</p>
-</header>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">IC</span>
+        <span class="brand-label">Indra Choudhary</span>
+      </a>
 
-<section>
-<h2>About Me</h2>
-<p>Hi, I'm Indra Choudhary. I'm currently pursuing my MCA and building hands-on expertise in Python, AI-powered applications, and cloud deployment. I come from a Computer Applications background and enjoy working on creative, practical ideas — especially projects that combine design, development, and real-world problem solving.
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-I'm passionate about technology and curious to learn how things work, step by step. My goal is to grow into a strong AI/DevOps engineer and eventually work with CI/CD automation and production-grade AI systems. I believe in learning at my own pace, staying consistent, and giving my best in everything I do.</p>
-</section>
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          title="Toggle light/dark theme"
+          aria-label="Toggle theme"
+        ></button>
+        <a href="Indraseervii.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm hide-xs">
+          <span class="btn-icon" data-icon="fileText"></span>
+          <span>Resume</span>
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm">Get in Touch</a>
+        <button
+          type="button"
+          class="icon-btn mobile-toggle"
+          id="mobile-toggle"
+          aria-label="Open menu"
+        ></button>
+      </div>
+    </div>
 
-<section>
-<h2>Education</h2>
-<ul>
-<li><strong>Master of Computer Applications (MCA)</strong> – JSS Science and Technology University, Mysore (2025 – 2027)<br>
-<em>Currently Pursuing</em></li><br>
-<li><strong>Bachelor of Computer Applications (BCA)</strong> – St. Joseph's First Grade College, Mysore (2023 – 2025)<br>
-Secured: 8.5 CGPA</li><br>
-<li><strong>Pre-University</strong> – Vivekananda PU College (2020 – 2022)<br>
-Secured: 92.1%</li><br>
-<li><strong>SSLC (CBSE)</strong> – Jnanaganga Residential School (2019 – 2020)<br>
-Secured: 53%</li>
-</ul>
-</section>
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#projects" class="drawer-link">Projects</a>
+      <a href="#skills" class="drawer-link">Skills</a>
+      <a href="#education" class="drawer-link">Education</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+      <a href="Indraseervii.pdf" target="_blank" rel="noopener noreferrer" class="drawer-link">Download Resume (PDF)</a>
+    </div>
+  </header>
 
-<section>
-<h2>Skills</h2>
-<div class="skills">
-<span>Python</span><span>FastAPI</span><span>Streamlit</span><span>LangChain</span><span>LangGraph</span><span>MySQL</span><span>Qdrant</span><span>Celery & Redis</span><span>REST APIs</span><span>Git & GitHub</span><span>HTML</span><span>CSS</span>
-</div>
-</section>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-left">
+        <div class="availability-pill">
+          <span class="pulse-dot"></span>
+          <span>Seeking Software / AI Engineering Internship · Mysuru, India</span>
+        </div>
 
-<section>
-<h2>Projects</h2>
+        <h1 class="hero-title">
+          Building <span class="text-accent">secure AI systems</span>, RAG pipelines &amp; reliable Python backends.
+        </h1>
 
-<div class="project">
-<h3>📚 DocuSense Students AI — RAG-based Textbook Q&A System</h3>
-<p>An AI-powered web application that lets CBSE, ICSE, and State Board students (Class 10 & 12) upload their textbooks and ask questions in plain English — receiving cited, accurate answers with confidence scores. Built with a full Retrieval-Augmented Generation pipeline: FastAPI backend, Streamlit frontend, hybrid search (Qdrant + BM25), cross-encoder reranking, and Llama 3.1 8B via Groq API, with async processing via Celery + Redis. Achieved 0.79 Ragas Faithfulness and 7.8% hallucination rate on a 50-question benchmark, entirely on free-tier infrastructure.</p>
-<a class="project-link" href="https://github.com/indrachoudhary29/docusenseAI" target="_blank">View on GitHub →</a>
-</div>
+        <p class="hero-sub">
+          I'm <strong>Indra Choudhary</strong>, an MCA candidate at JSS Science &amp; Technology University (CGPA 8.68/10)
+          with hands-on experience in <strong>Python, FastAPI, SQL, Generative AI, and automated testing</strong>.
+        </p>
 
-<div class="project">
-<h3>🧠 Gender Identification through Ear Biometrics</h3>
-<p>Used VGG16 deep learning model to classify gender based on ear image features. Presented and won "Best Paper Presentation" at Fusion 2025 International Conference.</p>
-</div>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Projects</span>
+            <span class="btn-icon" data-icon="arrowRight"></span>
+          </a>
+          <a href="Indraseervii.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span class="btn-icon" data-icon="download"></span>
+            <span>Download Resume</span>
+          </a>
+          <a
+            href="https://github.com/indrachoudhary29"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            <span class="btn-icon" data-icon="github"></span>
+            <span>GitHub</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/indrachoudhary29"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            <span class="btn-icon" data-icon="linkedin"></span>
+            <span>LinkedIn</span>
+          </a>
+        </div>
 
-<div class="project">
-<h3>📦 Nostalgia: Bag of Memories</h3>
-<p>A creative web-based memory sharing platform developed using HTML, CSS, and JavaScript to allow users to revisit and relive special memories.</p>
-</div>
+        <div class="hero-proof-strip">
+          <div class="proof-item">
+            <span class="proof-num">3</span>
+            <span class="proof-label">End-to-End Python &amp; AI Systems</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-item">
+            <span class="proof-num">100+</span>
+            <span class="proof-label">Automated Pytest &amp; Playwright Tests</span>
+          </div>
+          <div class="proof-sep"></div>
+          <div class="proof-item">
+            <span class="proof-num">8.68</span>
+            <span class="proof-label">MCA CGPA · Best Paper Award</span>
+          </div>
+        </div>
+      </div>
 
-</section>
+      <div class="hero-right">
+        <div class="system-card" id="hero-showcase">
+          <div class="system-card-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="system-tabs" role="tablist">
+              <button type="button" class="sys-tab active" data-sys="copilot">AI Test Copilot</button>
+              <button type="button" class="sys-tab" data-sys="docusense">DocuSense AI</button>
+              <button type="button" class="sys-tab" data-sys="migration">AE Validator</button>
+            </div>
+          </div>
+          <div class="system-card-body" id="system-card-body"></div>
+        </div>
+      </div>
+    </section>
 
-<section>
-<h2>Internship</h2>
-<p>UI/UX Developer Intern at Rankbook Learning & Software, Mysuru.</p>
-</section>
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Featured Engineering Work</div>
+          <h2 class="section-title">Production-minded projects with tests, CI &amp; clear architecture</h2>
+        </div>
+        <a
+          href="https://github.com/indrachoudhary29?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+        >
+          <span>All Repositories</span>
+          <span class="btn-icon" data-icon="externalLink"></span>
+        </a>
+      </div>
 
-<section>
-<h2>Achievements</h2>
-<ul>
-<li>🏆 Best Paper Presentation Award – Fusion 2025 International Conference</li>
-</ul>
-</section>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
 
-<section id="contact" class="contact">
-<h2>Contact Me</h2>
-<p>Email: <a href="mailto:indrachoudhary362@gmail.com">indrachoudhary362@gmail.com</a></p>
-<p>Phone: <a href="tel:+918660955641">+91 8660955641</a></p>
-<p>LinkedIn: <a href="https://www.linkedin.com/in/indra-choudhary-10b5a1306" target="_blank">Indra Choudhary</a></p>
-<p>GitHub: <a href="https://github.com/indrachoudhary29" target="_blank">indrachoudhary29</a></p>
-<a class="resume-btn" href="indraseervii.pdf">Download Resume</a>
-</section>
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Technical Stack</div>
+          <h2 class="section-title">Backend, Generative AI, Data &amp; Quality Engineering</h2>
+        </div>
+      </div>
 
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- EDUCATION & ACHIEVEMENTS -->
+    <section id="education" class="section container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Academic Background &amp; Recognition</div>
+          <h2 class="section-title">Education, Achievements &amp; Languages</h2>
+        </div>
+      </div>
+
+      <div class="edu-layout">
+        <div class="card">
+          <h3 class="card-heading">
+            <span class="btn-icon" data-icon="graduationCap"></span>
+            <span>Education</span>
+          </h3>
+          <div class="edu-timeline">
+            <div class="edu-item">
+              <div class="edu-dot active"></div>
+              <div class="edu-content">
+                <div class="edu-top">
+                  <strong>Master of Computer Applications (MCA)</strong>
+                  <span class="pill pill-accent">CGPA 8.68 / 10</span>
+                </div>
+                <div class="edu-meta">JSS Science and Technology University, Mysuru · 2025 – 2027 (Expected)</div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-dot"></div>
+              <div class="edu-content">
+                <div class="edu-top">
+                  <strong>Bachelor of Computer Applications (BCA)</strong>
+                  <span class="pill">CGPA 8.45 / 10</span>
+                </div>
+                <div class="edu-meta">St. Joseph's First Grade College, Mysuru · 2023 – 2025</div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-dot"></div>
+              <div class="edu-content">
+                <div class="edu-top">
+                  <strong>Pre-University (CEBA)</strong>
+                  <span class="pill">92.1%</span>
+                </div>
+                <div class="edu-meta">Vivekananda P.U. College, Mysuru · 2020 – 2022</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card highlight-card">
+            <div class="award-badge">
+              <span class="btn-icon" data-icon="award"></span>
+              <span>Recognition</span>
+            </div>
+            <h3 class="award-title">Best Paper Presenter Award</h3>
+            <p class="award-desc">
+              Awarded Best Paper Presentation at an International Conference for applied research and technical presentation.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-heading">
+              <span class="btn-icon" data-icon="globe"></span>
+              <span>Languages</span>
+            </h3>
+            <div class="chip-list mt-12">
+              <span class="skill-chip">English</span>
+              <span class="skill-chip">Hindi</span>
+              <span class="skill-chip">Kannada</span>
+              <span class="skill-chip">Marwadi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <div class="contact-banner">
+        <div class="contact-left">
+          <div class="section-eyebrow">Open to Internships</div>
+          <h2 class="contact-title">Let's build reliable software together.</h2>
+          <p class="contact-desc">
+            Looking for a Python, FastAPI, AI/LLM, or QA Automation intern? Reach out directly via email, phone, or LinkedIn.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:indrachoudhary362@gmail.com" class="btn btn-primary">
+              <span class="btn-icon" data-icon="mail"></span>
+              <span>indrachoudhary362@gmail.com</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="copy-email-btn">
+              <span class="btn-icon" data-icon="copy"></span>
+              <span>Copy Email</span>
+            </button>
+            <a href="Indraseervii.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span class="btn-icon" data-icon="download"></span>
+              <span>Resume PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-links-grid">
+          <a href="tel:+918660955641" class="contact-tile">
+            <span class="btn-icon" data-icon="phone"></span>
+            <div>
+              <div class="tile-label">Phone</div>
+              <div class="tile-val mono">+91-8660955641</div>
+            </div>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/indrachoudhary29"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-tile"
+          >
+            <span class="btn-icon" data-icon="linkedin"></span>
+            <div>
+              <div class="tile-label">LinkedIn</div>
+              <div class="tile-val">/in/indrachoudhary29</div>
+            </div>
+          </a>
+          <a
+            href="https://github.com/indrachoudhary29"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-tile"
+          >
+            <span class="btn-icon" data-icon="github"></span>
+            <div>
+              <div class="tile-label">GitHub</div>
+              <div class="tile-val">github.com/indrachoudhary29</div>
+            </div>
+          </a>
+          <div class="contact-tile">
+            <span class="btn-icon" data-icon="mapPin"></span>
+            <div>
+              <div class="tile-label">Location</div>
+              <div class="tile-val">Mysuru, Karnataka</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© 2026 Indra Choudhary · Python, AI/ML &amp; Backend Engineering</span>
+    <div class="footer-links">
+      <a href="https://github.com/indrachoudhary29" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/indrachoudhary29" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="Indraseervii.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+  </footer>
+
+  <!-- ARCHITECTURE MODAL -->
+  <div class="modal" id="arch-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="section-eyebrow" id="modal-category">Architecture</div>
+          <h3 id="modal-title" class="modal-title">Project Details</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal"></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
