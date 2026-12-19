@@ -60,7 +60,7 @@ const PROJECTS = [
     github: "https://github.com/indrachoudhary29/aitest_copilot",
     ciPassing: true,
     problem: "LLM-written browser scripts are risky and can execute arbitrary code or reach unauthorized URLs.",
-    built: "Built a FastAPI service using Groq LLM (with an offline fake client) that restricts plans to 5 safe JSON actions, validates with Pydantic v2 + URLPolicy, locks human approvals with SHA-256, and executes deterministically in Playwright.",
+    built: "Built a FastAPI service running in offline deterministic mode via FakeLLMClient (with a swappable GroqClient abstraction) that restricts plans to 5 safe JSON actions, validates with Pydantic v2 + URLPolicy, locks human approvals with SHA-256, and executes deterministically in Playwright.",
     result: "72 passing pytest tests, green GitHub Actions CI, and 100% deterministic accuracy on a 22-scenario (42-run) evaluation.",
     screenshots: [
       { label: "Input (Plan)", src: "assets/copilot-input.png", caption: "Scenario composer & validated step timeline" },
