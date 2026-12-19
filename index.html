@@ -159,6 +159,63 @@
       </div>
 
       <div class="projects-grid" id="projects-grid"></div>
+
+      <!-- MEASURED EVALUATION BENCHMARK TABLE -->
+      <div class="eval-benchmark-card mt-16">
+        <div class="eval-bench-head">
+          <div>
+            <div class="section-eyebrow">Verified Benchmark · AI Test Copilot</div>
+            <h3 class="eval-bench-title">22-Scenario Golden Dataset Evaluation (Measured Results Only)</h3>
+          </div>
+          <a
+            href="https://github.com/indrachoudhary29/aitest_copilot/actions/workflows/ci.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ci-pill"
+          >
+            <span class="pulse-dot"></span>
+            <span>GitHub Actions CI: Passing</span>
+          </a>
+        </div>
+        <div class="bench-table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Metric</th>
+                <th>Deterministic Mode (FakeLLMClient + Playwright)</th>
+                <th>Live Groq API</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Model Quality</td>
+                <td>JSON Validity &amp; Schema Compliance</td>
+                <td class="mono ok-cell">100.0% (22 / 22 scenarios)</td>
+                <td class="mono muted-cell">NOT MEASURED (no key in CI)</td>
+              </tr>
+              <tr>
+                <td>Model Quality</td>
+                <td>Assertion Coverage &amp; Unsafe Rejection</td>
+                <td class="mono ok-cell">100.0% (8 / 8 unsafe blocked)</td>
+                <td class="mono muted-cell">NOT MEASURED (no key in CI)</td>
+              </tr>
+              <tr>
+                <td>Execution Quality</td>
+                <td>Execution Success &amp; 3x Repeatability</td>
+                <td class="mono ok-cell">100.0% (42 / 42 browser runs)</td>
+                <td class="mono muted-cell">NOT MEASURED (no key in CI)</td>
+              </tr>
+              <tr>
+                <td>Execution Quality</td>
+                <td>Timeout Handling &amp; Evidence Completeness</td>
+                <td class="mono ok-cell">100.0% (step timings + PNGs)</td>
+                <td class="mono muted-cell">NOT MEASURED (no key in CI)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- SKILLS -->

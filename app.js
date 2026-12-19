@@ -26,16 +26,46 @@ const ICONS = {
   layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
 };
 
+function makeArchSvg(nodes) {
+  const width = 620;
+  const boxW = 132;
+  const boxH = 54;
+  const gap = 20;
+  const startX = 16;
+  const y = 28;
+  const boxes = nodes
+    .map((node, i) => {
+      const x = startX + i * (boxW + gap);
+      const arrow =
+        i < nodes.length - 1
+          ? `<line x1="${x + boxW}" y1="${y + boxH / 2}" x2="${x + boxW + gap - 4}" y2="${y + boxH / 2}" stroke="#6366f1" stroke-width="1.75"/>
+             <polygon points="${x + boxW + gap - 5},${y + boxH / 2 - 4} ${x + boxW + gap},${y + boxH / 2} ${x + boxW + gap - 5},${y + boxH / 2 + 4}" fill="#6366f1"/>`
+          : "";
+      return `
+        <rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="8" fill="#17171d" stroke="rgba(255,255,255,0.16)" />
+        <text x="${x + boxW / 2}" y="${y + 23}" text-anchor="middle" fill="#f4f4f5" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">${node.title}</text>
+        <text x="${x + boxW / 2}" y="${y + 40}" text-anchor="middle" fill="#a1a1aa" font-size="10" font-family="JetBrains Mono, monospace">${node.sub}</text>
+        ${arrow}
+      `;
+    })
+    .join("");
+  return `<svg width="${width}" height="110" viewBox="0 0 ${width} 110" xmlns="http://www.w3.org/2000/svg">${boxes}</svg>`;
+}
+
 const PROJECTS = [
   {
     id: "copilot",
     category: "AI Security & Test Automation",
     title: "AI Test Copilot: Secure AI-Powered Test Planning & Browser Automation",
     github: "https://github.com/indrachoudhary29/aitest_copilot",
-    bullets: [
-      "Built a FastAPI service using Groq LLM (plus an offline fake client for deterministic CI) to convert plain-English scenarios into JSON test plans restricted to 5 safe actions.",
-      "Validated plans with Pydantic v2 (`extra=forbid`) and exact-origin URL policy; locked approved plans with a SHA-256 hash before Playwright execution.",
-      "Wrote 72 passing tests, enforced Ruff + strict Mypy, configured GitHub Actions CI, and evaluated model & execution quality on a 22-scenario dataset.",
+    ciPassing: true,
+    problem: "LLM-written browser scripts are risky and can execute arbitrary code or reach unauthorized URLs.",
+    built: "Built a FastAPI service using Groq LLM (with an offline fake client) that restricts plans to 5 safe JSON actions, validates with Pydantic v2 + URLPolicy, locks human approvals with SHA-256, and executes deterministically in Playwright.",
+    result: "72 passing pytest tests, green GitHub Actions CI, and 100% deterministic accuracy on a 22-scenario (42-run) evaluation.",
+    screenshots: [
+      { label: "Input (Plan)", src: "assets/copilot-input.png", caption: "Scenario composer & validated step timeline" },
+      { label: "Output (Evidence)", src: "assets/copilot-output.png", caption: "Expected vs. actual diff & failure screenshot" },
+      { label: "Benchmark (Eval)", src: "assets/copilot-eval.png", caption: "22-scenario Model & Execution evaluation" },
     ],
     stack: ["Python", "FastAPI", "Pydantic v2", "Playwright", "SQLAlchemy", "pytest", "Ruff", "Mypy"],
     heroDesc: "Separates untrusted LLM planning from deterministic Playwright execution with SHA-256 approval locks.",
@@ -49,27 +79,23 @@ const PROJECTS = [
       { val: "72 Passed", lbl: "Unit, Integration & E2E Tests" },
       { val: "22 Scenarios", lbl: "Separate AI & Execution Eval" },
     ],
-    diagram: `User Scenario ──▶ LLMClient (Groq / Fake)
-                      │
-                      ▼
-             Pydantic v2 + URLPolicy
-                      │  (VALIDATED + SHA-256 Hash)
-                      ▼
-             Human Approval Gate ──▶ Playwright Executor
-                                     ├─ context.route() origin lock
-                                     ├─ per-step & run timeouts
-                                     └─ failure PNG + SQLite evidence`,
+    archNodes: [
+      { title: "FastAPI API", sub: "POST /scenarios" },
+      { title: "LLM + Validator", sub: "Pydantic & URL" },
+      { title: "Approval Gate", sub: "SHA-256 Hash" },
+      { title: "Playwright", sub: "Isolated Run" },
+    ],
   },
   {
     id: "docusense",
     category: "RAG & Distributed Workers",
     title: "DocuSense AI: RAG-Based Document Assistant",
     github: "https://github.com/indrachoudhary29/docusenseAI",
-    bullets: [
-      "Built a Retrieval-Augmented Generation pipeline that embeds PDFs into the Qdrant vector database and answers questions through FastAPI with cited sources.",
-      "Offloaded document ingestion to Celery background workers with a Redis message broker so the FastAPI server stays responsive.",
-      "Persisted document metadata in MySQL and containerized the full multi-service stack with Docker.",
-    ],
+    ciPassing: false,
+    problem: "Synchronous PDF embedding stalls web APIs and ungrounded LLM answers lack source citations.",
+    built: "Built a FastAPI + LangChain RAG pipeline backed by Qdrant vector search, Celery + Redis async ingestion workers, MySQL metadata storage, and Docker.",
+    result: "Keeps API requests responsive during document ingestion while serving grounded Q&A with cited sources.",
+    archMini: "PDF Upload -> FastAPI -> Redis -> Celery Worker -> Qdrant + MySQL",
     stack: ["Python", "FastAPI", "LangChain", "Qdrant", "MySQL", "Celery", "Redis", "Docker"],
     heroDesc: "Asynchronous PDF ingestion with Celery + Redis, vector search in Qdrant, and source-cited FastAPI Q&A.",
     heroSteps: [
@@ -82,23 +108,23 @@ const PROJECTS = [
       { val: "Async", lbl: "Celery + Redis Worker Queue" },
       { val: "Cited", lbl: "Vector Retrieval via Qdrant" },
     ],
-    diagram: `PDF Upload ──▶ FastAPI ──▶ Redis Broker ──▶ Celery Worker
-                 │                               │
-                 ▼                               ▼
-               MySQL                    Chunk + Embed ──▶ Qdrant
-                 ▲                                         │
-                 └────── Query + Cited Response ◀──────────┘`,
+    archNodes: [
+      { title: "PDF Upload", sub: "FastAPI Route" },
+      { title: "Redis Broker", sub: "Task Queue" },
+      { title: "Celery Worker", sub: "Chunk + Embed" },
+      { title: "Qdrant + MySQL", sub: "Cited Q&A" },
+    ],
   },
   {
     id: "migration",
     category: "Data Engineering & Validation",
     title: "Adverse Event Case Data Migration & Validation Tool",
     github: "https://github.com/indrachoudhary29/ae-migration-validator",
-    bullets: [
-      "Designed a normalized MySQL schema and migrated 5,000 synthetic safety-case CSV records using pandas.",
-      "Implemented 12 data validation rules that caught 100% of 200 injected defects before database insertion.",
-      "Generated a detailed reconciliation report and verified pipeline behavior with 30 pytest test cases.",
-    ],
+    ciPassing: false,
+    problem: "Unvalidated safety-case CSV imports risk silently corrupting normalized clinical SQL databases.",
+    built: "Designed a normalized MySQL schema and pandas migration pipeline enforcing 12 validation rules with automated reconciliation reporting.",
+    result: "Migrated 5,000 synthetic safety-case records, caught 200/200 injected defects, and verified accuracy with 30 pytest test cases.",
+    archMini: "CSV (5,000 rows) -> pandas (12 rules) -> MySQL + Reconciliation",
     stack: ["Python", "pandas", "MySQL", "pytest", "SQL", "Data Validation"],
     heroDesc: "Deterministic CSV-to-MySQL migration with 12 schema/domain rules and reconciliation auditing.",
     heroSteps: [
@@ -111,15 +137,12 @@ const PROJECTS = [
       { val: "5,000", lbl: "Safety-Case Records Migrated" },
       { val: "200 / 200", lbl: "Injected Defects Caught" },
     ],
-    diagram: `CSV Source (5,000 rows)
-       │
-       ▼
-pandas Validation Engine (12 Rules)
-       ├──▶ Quarantined Defects (200 caught)
-       └──▶ Clean Records ──▶ Normalized MySQL Schema
-                                    │
-                                    ▼
-                         Reconciliation Report + 30 pytest tests`,
+    archNodes: [
+      { title: "CSV Source", sub: "5,000 rows" },
+      { title: "pandas Rules", sub: "12 checks" },
+      { title: "Defect Audit", sub: "200/200 caught" },
+      { title: "MySQL + Report", sub: "30 pytest" },
+    ],
   },
 ];
 
@@ -244,40 +267,90 @@ function renderHeroShowcase(projectId) {
 
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
-  grid.innerHTML = PROJECTS.map(
-    (p) => `
-    <article class="project-card">
-      <div>
-        <span class="project-badge">${esc(p.category)}</span>
-        <h3 class="project-title">${esc(p.title)}</h3>
-        <ul class="project-bullets">
-          ${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}
-        </ul>
-      </div>
-      <div>
-        <div class="chip-list">
-          ${p.stack.map((s) => `<span class="skill-chip mono">${esc(s)}</span>`).join("")}
+  grid.innerHTML = PROJECTS.map((p) => {
+    const mediaHtml = p.screenshots
+      ? `
+        <div class="shot-gallery" data-gallery="${esc(p.id)}">
+          <div class="shot-main-wrap" data-zoom-shot="${esc(p.screenshots[0].src)}" data-zoom-title="${esc(p.screenshots[0].caption)}">
+            <img class="shot-main" src="${esc(p.screenshots[0].src)}" alt="${esc(p.screenshots[0].caption)}" />
+          </div>
+          <div class="shot-thumbs">
+            ${p.screenshots
+              .map(
+                (s, idx) => `
+              <button
+                type="button"
+                class="shot-thumb-btn ${idx === 0 ? "active" : ""}"
+                data-thumb-src="${esc(s.src)}"
+                data-thumb-cap="${esc(s.caption)}"
+              >${esc(s.label)}</button>
+            `
+              )
+              .join("")}
+          </div>
         </div>
-        <div class="project-footer mt-12">
-          <button type="button" class="btn btn-secondary btn-sm" data-open-arch="${esc(p.id)}">
-            ${ICONS.layers}<span>Architecture</span>
-          </button>
-          <a
-            href="${esc(p.github)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-ghost btn-sm"
-          >
-            ${ICONS.github}<span>Source</span>${ICONS.externalLink}
-          </a>
+      `
+      : `<div class="arch-preview-mini">${esc(p.archMini)}</div>`;
+
+    return `
+      <article class="project-card">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="project-badge" style="margin:0;">${esc(p.category)}</span>
+            ${p.ciPassing ? `<span class="pill" style="color:var(--ok-text);background:var(--ok-soft);">CI Passing</span>` : ""}
+          </div>
+          <h3 class="project-title">${esc(p.title)}</h3>
+          ${mediaHtml}
+          <div class="pbr-list">
+            <div class="pbr-row"><span class="pbr-tag">Problem:</span>${esc(p.problem)}</div>
+            <div class="pbr-row"><span class="pbr-tag">Built:</span>${esc(p.built)}</div>
+            <div class="pbr-row"><span class="pbr-tag">Result:</span>${esc(p.result)}</div>
+          </div>
         </div>
-      </div>
-    </article>
-  `
-  ).join("");
+        <div>
+          <div class="chip-list">
+            ${p.stack.map((s) => `<span class="skill-chip mono">${esc(s)}</span>`).join("")}
+          </div>
+          <div class="project-footer mt-12">
+            <button type="button" class="btn btn-secondary btn-sm" data-open-arch="${esc(p.id)}">
+              ${ICONS.layers}<span>Architecture</span>
+            </button>
+            <a
+              href="${esc(p.github)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-sm"
+            >
+              ${ICONS.github}<span>Source</span>${ICONS.externalLink}
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
 
   grid.querySelectorAll("[data-open-arch]").forEach((btn) => {
     btn.addEventListener("click", () => openProjectModal(btn.getAttribute("data-open-arch")));
+  });
+
+  grid.querySelectorAll(".shot-gallery").forEach((gallery) => {
+    const wrap = gallery.querySelector(".shot-main-wrap");
+    const img = gallery.querySelector(".shot-main");
+    gallery.querySelectorAll(".shot-thumb-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        gallery.querySelectorAll(".shot-thumb-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const src = btn.getAttribute("data-thumb-src");
+        const cap = btn.getAttribute("data-thumb-cap");
+        img.src = src;
+        img.alt = cap;
+        wrap.setAttribute("data-zoom-shot", src);
+        wrap.setAttribute("data-zoom-title", cap);
+      });
+    });
+    wrap.addEventListener("click", () => {
+      openImageModal(wrap.getAttribute("data-zoom-shot"), wrap.getAttribute("data-zoom-title"));
+    });
   });
 }
 
@@ -298,6 +371,15 @@ function renderSkills() {
   ).join("");
 }
 
+function openImageModal(src, caption) {
+  document.getElementById("modal-category").textContent = "Live UI Screenshot";
+  document.getElementById("modal-title").textContent = caption || "Screenshot";
+  document.getElementById("modal-body").innerHTML = `
+    <img src="${esc(src)}" alt="${esc(caption)}" style="width:100%;border-radius:8px;border:1px solid var(--border);" />
+  `;
+  document.getElementById("arch-modal").hidden = false;
+}
+
 function openProjectModal(projectId) {
   const p = PROJECTS.find((item) => item.id === projectId);
   if (!p) return;
@@ -305,12 +387,14 @@ function openProjectModal(projectId) {
   document.getElementById("modal-title").textContent = p.title;
   document.getElementById("modal-body").innerHTML = `
     <p style="margin:0 0 14px;color:var(--text-secondary);font-size:13.5px;">${esc(p.heroDesc)}</p>
-    <div class="section-eyebrow" style="margin-bottom:8px;">System Architecture Flow</div>
-    <div class="arch-box">${esc(p.diagram)}</div>
-    <div class="section-eyebrow mt-16" style="margin-bottom:8px;">Key Engineering Highlights</div>
-    <ul class="project-bullets">
-      ${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}
-    </ul>
+    <div class="section-eyebrow" style="margin-bottom:8px;">System Architecture Diagram</div>
+    <div class="svg-arch-wrap">${makeArchSvg(p.archNodes)}</div>
+    <div class="section-eyebrow mt-16" style="margin-bottom:8px;">Problem → Built → Result</div>
+    <div class="pbr-list">
+      <div class="pbr-row"><span class="pbr-tag">Problem:</span>${esc(p.problem)}</div>
+      <div class="pbr-row"><span class="pbr-tag">Built:</span>${esc(p.built)}</div>
+      <div class="pbr-row"><span class="pbr-tag">Result:</span>${esc(p.result)}</div>
+    </div>
     <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
       <a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
         ${ICONS.github}<span>View Repository on GitHub</span>${ICONS.externalLink}
