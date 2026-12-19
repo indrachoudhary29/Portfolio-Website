@@ -95,7 +95,7 @@ const PROJECTS = [
     problem: "Synchronous PDF embedding stalls web APIs and ungrounded LLM answers lack source citations.",
     built: "Built a FastAPI + LangChain RAG pipeline backed by Qdrant vector search, Celery + Redis async ingestion workers, MySQL metadata storage, and Docker.",
     result: "Keeps API requests responsive during document ingestion while serving grounded Q&A with cited sources.",
-    archMini: "PDF Upload -> FastAPI -> Redis -> Celery Worker -> Qdrant + MySQL",
+    video: { src: "assets/docusense-demo.mp4", label: "DocuSense AI Demo Walkthrough" },
     stack: ["Python", "FastAPI", "LangChain", "Qdrant", "MySQL", "Celery", "Redis", "Docker"],
     heroDesc: "Asynchronous PDF ingestion with Celery + Redis, vector search in Qdrant, and source-cited FastAPI Q&A.",
     heroSteps: [
@@ -290,7 +290,19 @@ function renderProjects() {
           </div>
         </div>
       `
-      : `<div class="arch-preview-mini">${esc(p.archMini)}</div>`;
+      : p.video
+        ? `
+        <div class="video-demo-box" data-video-card="${esc(p.id)}">
+          <video class="demo-video" controls playsinline preload="metadata" src="${esc(p.video.src)}"></video>
+          <div class="video-demo-bar">
+            <span>Live Demo Recording</span>
+            <button type="button" class="video-expand-btn" data-open-video="${esc(p.video.src)}" data-video-title="${esc(p.video.label)}">
+              Expand Player
+            </button>
+          </div>
+        </div>
+      `
+        : `<div class="arch-preview-mini">${esc(p.archMini)}</div>`;
 
     return `
       <article class="project-card">
@@ -352,6 +364,13 @@ function renderProjects() {
       openImageModal(wrap.getAttribute("data-zoom-shot"), wrap.getAttribute("data-zoom-title"));
     });
   });
+
+  grid.querySelectorAll("[data-open-video]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      grid.querySelectorAll("video").forEach((v) => v.pause());
+      openVideoModal(btn.getAttribute("data-open-video"), btn.getAttribute("data-video-title"));
+    });
+  });
 }
 
 function renderSkills() {
@@ -376,6 +395,15 @@ function openImageModal(src, caption) {
   document.getElementById("modal-title").textContent = caption || "Screenshot";
   document.getElementById("modal-body").innerHTML = `
     <img src="${esc(src)}" alt="${esc(caption)}" style="width:100%;border-radius:8px;border:1px solid var(--border);" />
+  `;
+  document.getElementById("arch-modal").hidden = false;
+}
+
+function openVideoModal(src, title) {
+  document.getElementById("modal-category").textContent = "Live Product Walkthrough";
+  document.getElementById("modal-title").textContent = title || "Demo Video";
+  document.getElementById("modal-body").innerHTML = `
+    <video controls playsinline autoplay src="${esc(src)}" style="width:100%;max-height:70vh;border-radius:8px;border:1px solid var(--border);background:#000;"></video>
   `;
   document.getElementById("arch-modal").hidden = false;
 }
@@ -408,6 +436,8 @@ function initModal() {
   const modal = document.getElementById("arch-modal");
   const close = () => {
     modal.hidden = true;
+    modal.querySelectorAll("video").forEach((v) => v.pause());
+    document.getElementById("modal-body").innerHTML = "";
   };
   document.getElementById("modal-close").addEventListener("click", close);
   document.getElementById("modal-backdrop").addEventListener("click", close);

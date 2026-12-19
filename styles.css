@@ -720,6 +720,45 @@ button {
   color: var(--text-secondary);
 }
 
+.video-demo-box {
+  margin: 12px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-elevated);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.video-expand-btn {
+  border: none;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 /* Measured Benchmark Card */
 .eval-benchmark-card {
   border: 1px solid var(--border-strong);
